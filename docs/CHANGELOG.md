@@ -6,6 +6,10 @@ This file records user-visible changes. `Unreleased` describes work in the curre
 
 ## Unreleased / 未发布
 
+The portable build script stages files under `build/` and updates the fixed `dist/NodeBridge/` program and `dist/NodeBridge-portable.zip` together. It preserves local `data/` and packages only clean program files. Close the local executable before rebuilding. See [PORTABLE.md](PORTABLE.md).
+
+绿色版脚本在 `build/` 中暂存构建结果，同步更新固定的 `dist/NodeBridge/` 程序与 `dist/NodeBridge-portable.zip`，原地保留本机 `data/`，仅打包干净的程序文件。重建前请退出本机绿色版。详见 [PORTABLE.md](PORTABLE.md)。
+
 - Added exit confirmation for active site/terminal connections, with a minimize option that keeps connections alive. Startup can reconnect the last active sites and terminal groups after normal or forced exit; explicitly detached tmux sessions are excluded. Recovery snapshots contain no passwords or commands.
 
 - 新增活动站点／终端的退出确认，可选择最小化并保持连接。正常或强制退出后，启动时可询问重连上次活动站点和终端组；排除已主动分离的 tmux 会话。恢复快照不保存密码或命令。

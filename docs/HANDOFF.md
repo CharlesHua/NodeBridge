@@ -23,9 +23,9 @@ Remove-Item Env:QT_QPA_PLATFORM
 
 ## Next checks / 下一步检查
 
-The older local test build at `dist/NodeBridge/` keeps its newer active profile and logs in `data/`. A previously interrupted rebuild left an older settings-only backup at `dist/NodeBridge/data-backup-before-rebuild/`; it was retained separately to avoid replacing newer settings. The current build script instead writes each new release to `dist/portable-builds/<build-id>/NodeBridge/` and updates `dist/NodeBridge-portable.zip` without touching old build data.
+The portable build script stages files under `build/` and updates the fixed `dist/NodeBridge/` program and `dist/NodeBridge-portable.zip` together. It preserves local `data/` and packages only clean program files. Close the local executable before rebuilding. See [PORTABLE.md](PORTABLE.md).
 
-较早的本机测试版 `dist/NodeBridge/` 将较新的站点资料和日志保存在 `data/`。此前一次被中断的重建留下了较旧、仅含设置的备份 `dist/NodeBridge/data-backup-before-rebuild/`；为避免覆盖新设置，已单独保留。当前构建脚本改为把每次新版本写入 `dist/portable-builds/<构建编号>/NodeBridge/`，并更新 `dist/NodeBridge-portable.zip`，不触碰旧版数据。
+绿色版脚本在 `build/` 中暂存构建结果，同步更新固定的 `dist/NodeBridge/` 程序与 `dist/NodeBridge-portable.zip`，原地保留本机 `data/`，仅打包干净的程序文件。重建前请退出本机绿色版。详见 [PORTABLE.md](PORTABLE.md)。
 
 Earlier cluster reports recorded `ChannelException(2, 'Connect failed')` for hash commands despite connected SFTP sessions. The hash path uses a separate direct-node SSH transport and now runs at most two batched command channels. Retry a merged directory across many nodes on the owner's cluster; confirm whether those per-node errors disappear. If not, inspect the difference-column tooltips, diagnostic log, and direct-node SSH session limits before changing file-read logic.
 

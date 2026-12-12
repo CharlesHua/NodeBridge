@@ -53,9 +53,9 @@ Run focused tests for the changed behavior in the same environment. For GUI test
 
 ## Portable Windows build / Windows 绿色版构建
 
-Build with `scripts/build_portable.py`, which uses `nodebridge.spec` and creates a new versioned folder plus `dist/NodeBridge-portable.zip`. The spec bundles Python, Qt WebEngine, terminal assets, the app icon, the Chinese user guide, and required DLLs. Do not invoke PyInstaller directly against an in-use `dist/NodeBridge` folder: it may remove that folder's `data`. The build script uses a fresh output folder and excludes `data` from the archive. See [PORTABLE.md](PORTABLE.md) for installation, profile migration, and clean-machine acceptance.
+The portable build script stages files under `build/` and updates the fixed `dist/NodeBridge/` program and `dist/NodeBridge-portable.zip` together. It preserves local `data/` and packages only clean program files. Close the local executable before rebuilding. See [PORTABLE.md](PORTABLE.md).
 
-使用 `scripts/build_portable.py` 构建；它读取 `nodebridge.spec`，生成新的带编号目录和 `dist/NodeBridge-portable.zip`。打包内容包括 Python、Qt WebEngine、终端资源、程序图标、中文使用指南及所需 DLL。不要直接对正在使用的 `dist/NodeBridge` 目录调用 PyInstaller：这可能删除其中的 `data`。构建脚本使用全新输出目录，压缩包排除 `data`。安装、资料迁移与干净机器验收见 [PORTABLE.md](PORTABLE.md)。
+绿色版脚本在 `build/` 中暂存构建结果，同步更新固定的 `dist/NodeBridge/` 程序与 `dist/NodeBridge-portable.zip`，原地保留本机 `data/`，仅打包干净的程序文件。重建前请退出本机绿色版。详见 [PORTABLE.md](PORTABLE.md)。
 
 ```powershell
 .\.conda-env\python.exe scripts\build_portable.py
